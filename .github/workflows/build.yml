@@ -28,6 +28,11 @@ jobs:
         id: src
         run: |
           echo "Repo contents:"; ls -la
+          # The new source may be committed as a zip: unpack it (the old Daisy_AndroidIDE_Fixed.zip is ignored).
+          if [ -f Daisy-GitHub.zip ]; then
+            rm -rf _new && mkdir _new && unzip -q Daisy-GitHub.zip -d _new
+            echo "Unpacked Daisy-GitHub.zip into _new"
+          fi
           MAIN=$(grep -rl "iOS light palette" --include=MainActivity.java . | head -n1 || true)
           if [ -z "$MAIN" ]; then
             echo "::error::New MainActivity (iOS light palette) not found in this repo. Old source is committed; replace it with the contents of Daisy-GitHub.zip."
