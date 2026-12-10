@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      # Find the project that contains the NEW source (marker "iOS light palette"), wherever it sits in the repo.
+      # Find the project that contains the NEW source (marker "WORKSPACE_NAME = "DaisyNEW""), wherever it sits in the repo.
       # Fails loudly instead of silently building an old copy.
       - name: Locate new source
         id: src
@@ -33,9 +33,9 @@ jobs:
             rm -rf _new && mkdir _new && unzip -q Daisy-GitHub.zip -d _new
             echo "Unpacked Daisy-GitHub.zip into _new"
           fi
-          MAIN=$(grep -rl "iOS light palette" --include=MainActivity.java . | head -n1 || true)
+          MAIN=$(grep -rlF 'WORKSPACE_NAME = "DaisyNEW"' --include=MainActivity.java . | head -n1 || true)
           if [ -z "$MAIN" ]; then
-            echo "::error::New MainActivity (iOS light palette) not found in this repo. Old source is committed; replace it with the contents of Daisy-GitHub.zip."
+            echo "::error::New MainActivity (WORKSPACE_NAME = "DaisyNEW") not found in this repo. Old source is committed; replace it with the contents of Daisy-GitHub.zip."
             find . -name MainActivity.java
             exit 1
           fi
